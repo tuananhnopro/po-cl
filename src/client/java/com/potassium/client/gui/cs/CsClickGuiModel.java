@@ -58,9 +58,10 @@ public final class CsClickGuiModel {
     public static final class Toggle extends Setting {
         private final BoolSetting backing;
         public final AnimatedFloat animation;
-        Toggle(BoolSetting b) { super(b); backing = b; animation = new AnimatedFloat(b.get() ? 1 : 0); }
+        public boolean value;
+        Toggle(BoolSetting b) { super(b); backing = b; value = b.get(); animation = new AnimatedFloat(value ? 1 : 0); }
         public void toggle() { backing.toggle(); refresh(); }
-        @Override void refresh() { animation.setTarget(backing.get() ? 1 : 0); }
+        @Override void refresh() { value = backing.get(); animation.setTarget(value ? 1 : 0); }
     }
 
     public static final class Slider extends Setting {
